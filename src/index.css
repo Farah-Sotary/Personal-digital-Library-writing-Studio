@@ -1,0 +1,56 @@
+@import "./styles/room-base.css";
+@import "./styles/furniture.css";
+@import "./styles/player.css";
+@import "./styles/editor.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 38 32% 90%;
+    --card: 222 40% 11%;
+    --card-foreground: 38 32% 90%;
+    --popover: 222 40% 11%;
+    --popover-foreground: 38 32% 90%;
+    --primary: 32 72% 66%;
+    --primary-foreground: 222 47% 9%;
+    --secondary: 222 30% 17%;
+    --secondary-foreground: 38 32% 90%;
+    --muted: 222 28% 16%;
+    --muted-foreground: 220 15% 66%;
+    --accent: 28 45% 40%;
+    --accent-foreground: 38 40% 94%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 38 40% 96%;
+    --border: 220 25% 22%;
+    --input: 220 25% 22%;
+    --ring: 32 72% 66%;
+    --radius: 0.85rem;
+    --chart-1: 32 72% 66%;
+    --chart-2: 190 45% 55%;
+    --chart-3: 280 35% 60%;
+    --chart-4: 150 30% 52%;
+    --chart-5: 8 60% 62%;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-heading: "Fraunces", ui-serif, Georgia, serif;
+    --font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    --font-hand: "Caveat", cursive;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+    --font-cute: "Gaegu", cursive;
+    --cream: #f5ead6;
+    --amber: #ffc987;
+    --oak-1: #5b3f28;
+    --oak-2: #34220f;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}

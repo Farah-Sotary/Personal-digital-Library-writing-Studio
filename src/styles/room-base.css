@@ -1,0 +1,723 @@
+/* ============================================================
+   THE QUIET ROOM — flat lo-fi illustration pass
+   warm amber light on navy walls, hardwood floor, grey rug
+   ============================================================ */
+
+.room-page {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--cream);
+  font-family: var(--font-body);
+  background: radial-gradient(140% 110% at 50% -25%, #2b3644 0%, #1a232e 46%, #0c1117 100%);
+  overflow-x: hidden;
+}
+
+.room-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- top bar ---------- */
+.room-topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px clamp(14px, 3vw, 32px) 10px;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.brand h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(16px, 2.1vw, 23px);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #f6ecdb;
+}
+.brand-script {
+  font-family: var(--font-hand);
+  font-size: clamp(12px, 1.4vw, 15px);
+  color: #d9b48d;
+  white-space: nowrap;
+}
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #efe2cd;
+  background: rgba(255, 233, 200, 0.07);
+  border: 1.5px solid rgba(255, 225, 186, 0.16);
+  white-space: nowrap;
+}
+.chip svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
+}
+.chip--btn {
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s, color 0.25s;
+}
+.chip--btn:hover {
+  background: rgba(255, 201, 145, 0.18);
+  border-color: rgba(255, 201, 145, 0.5);
+  transform: translateY(-1px);
+}
+.chip--on {
+  background: rgba(255, 201, 145, 0.24);
+  border-color: rgba(255, 201, 145, 0.6);
+  color: #fff0d8;
+}
+.chip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #ffc987;
+  box-shadow: 0 0 8px #ffc987;
+}
+
+/* ---------- stage ---------- */
+.stage-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(10px, 2vw, 28px) clamp(10px, 2vw, 20px);
+}
+.stage {
+  position: relative;
+  width: min(100%, 1200px, calc((100dvh - 150px) * 1.579));
+  aspect-ratio: 1200 / 760;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 34px 80px -30px #000, 0 0 0 3px #131a23, 0 0 0 5px rgba(255, 216, 165, 0.09);
+  --sky-1: #f0b184;
+  --sky-2: #b9839a;
+  --sky-3: #4c5478;
+  --beam: #ffd6a2;
+  --beam-opacity: 0.3;
+  --beam-fade: 1;
+  --star-opacity: 0;
+  --veil: 0;
+  --outline: #17202b;
+  --wood-lt: #7b5942;
+  --wood: #6a4e39;
+  --wood-dk: #4a3324;
+}
+
+/* True corner POV: the slim window wall sits on the left and recedes
+   back to the corner; the long navy wall runs on to the right. */
+.stage-wall {
+  position: absolute;
+  top: 0;
+}
+.stage-wall--left {
+  left: 0;
+  width: 25%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 65.8%, 0 89.5%);
+  background: linear-gradient(200deg, #3a4b5f 0%, #2f3f52 52%, #232f3d 100%);
+}
+.stage-wall--main {
+  left: 25%;
+  width: 75%;
+  height: 65.8%;
+  background: linear-gradient(168deg, #33445a 0%, #2b3a4c 46%, #273444 100%);
+}
+.wall-stripes {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 34px);
+}
+.stage-wall--left .wall-stripes {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 26px);
+}
+/* soft cell-shade: the corner falls off into shadow */
+.stage-wall--main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(95deg, rgba(255, 214, 165, 0.16) 0%, rgba(255, 214, 165, 0) 34%),
+    radial-gradient(120% 100% at 100% 110%, rgba(10, 16, 22, 0.45), transparent 60%);
+}
+.wall-corner {
+  position: absolute;
+  left: 25%;
+  top: 0;
+  width: 4px;
+  height: 65.8%;
+  transform: translateX(-2px);
+  background: linear-gradient(180deg, #1a242f, #223040 45%, #131b24);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+}
+.wall-band {
+  position: absolute;
+  left: 25%;
+  top: 64.2%;
+  width: 75%;
+  height: 1.8%;
+  background: linear-gradient(180deg, #7b5942, #4a3324);
+  border-top: 2px solid var(--outline);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+.wall-band--left {
+  left: 0;
+  top: 89.5%;
+  width: 29.2%;
+  transform-origin: 0 100%;
+  transform: rotate(-31deg);
+}
+.stage-floor {
+  position: absolute;
+  left: 25%;
+  top: 65.8%;
+  width: 75%;
+  height: 34.2%;
+  background: linear-gradient(180deg, #6f5138 0%, #5b412c 42%, #3c2919 100%);
+}
+/* one set of floorboards drawn across the whole stage, so the lines run
+   unbroken from the main floor around the corner onto the left floor */
+.stage-floor-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  clip-path: polygon(25% 65.8%, 100% 65.8%, 100% 100%, 0 100%, 0 89.5%);
+  background-image: repeating-linear-gradient(178deg, rgba(30, 19, 10, 0.45) 0 1.5px, transparent 1.5px 26px),
+    repeating-linear-gradient(178deg, rgba(255, 219, 178, 0.07) 0 1px, transparent 1px 26px);
+}
+.stage-floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(52% 78% at 30% 4%, rgba(255, 214, 165, 0.5), rgba(255, 190, 130, 0.12) 58%, transparent 76%),
+    linear-gradient(180deg, rgba(12, 17, 23, 0.42) 0%, transparent 34%);
+}
+.stage-floor--left {
+  left: 0;
+  top: 0;
+  width: 25%;
+  height: 100%;
+  clip-path: polygon(0 89.5%, 100% 65.8%, 100% 100%, 0 100%);
+  /* same floor as the cat's side: the shared gradient mapped to the lower band */
+  background: linear-gradient(180deg, #6f5138 0%, #5b412c 42%, #3c2919 100%);
+  background-size: 100% 34.2%;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+}
+.stage-floor--left::after {
+  display: none;
+}
+
+/* ---------- the grey rug in the sunbeam ---------- */
+.stage-rug {
+  position: absolute;
+  left: 33%;
+  top: 68.5%;
+  width: 34%;
+  height: 24%;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(58% 64% at 50% 26%, #8e949c 0%, #7b8189 46%, #666d76 100%);
+  border: 2px solid rgba(28, 36, 46, 0.55);
+  box-shadow: inset 0 4px 10px rgba(255, 240, 220, 0.16),
+    inset 0 -10px 18px rgba(20, 27, 36, 0.4), 0 12px 22px -8px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.stage-rug::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(240, 244, 248, 0.22);
+}
+.stage-rug::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(44% 60% at 34% 30%, rgba(255, 219, 172, 0.5), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- light beam ---------- */
+.beam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--beam-fade, 1);
+  transition: opacity 1.2s ease;
+}
+.beam-shape {
+  position: absolute;
+  inset: 0;
+  /* rooted in the window's tilted top edge: (5.2%,18%)–(17.8%,5.7%) and thrown to the floor */
+  clip-path: polygon(5.2% 18%, 17.8% 5.7%, 88% 100%, 62% 100%);
+  background: linear-gradient(118deg, var(--beam) 0%, rgba(255, 225, 190, 0.28) 46%, rgba(255, 255, 255, 0) 78%);
+  opacity: var(--beam-opacity);
+  filter: blur(5px);
+  mix-blend-mode: screen;
+  transition: opacity 1.6s ease;
+  animation: beamBreathe 11s ease-in-out infinite;
+}
+@keyframes beamBreathe {
+  0%, 100% { transform: translateX(-0.6%) scaleY(0.995); }
+  50% { transform: translateX(0.6%) scaleY(1.008); }
+}
+.mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--beam);
+  filter: blur(0.6px);
+  opacity: 0;
+  animation-name: moteFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes moteFloat {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  22% { opacity: 0.6; }
+  100% { transform: translate3d(-22px, -70px, 0); opacity: 0; }
+}
+
+.prop {
+  position: absolute;
+  z-index: 3;
+}
+
+/* ---------- ceiling lamp ---------- */
+.lamp {
+  left: 47%;
+  top: -2.5%;
+  width: 19%;
+  height: 34%;
+  cursor: pointer;
+  isolation: isolate;
+  background: none;
+  border: 0;
+  padding: 0;
+  z-index: 3;
+}
+.lamp-cord {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2.5px;
+  height: 44%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #0f151d, #2a3848);
+}
+.lamp-shade {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 84%;
+  height: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #2c3849 0%, #18212c 70%);
+  border: 2px solid rgba(18, 25, 33, 0.8);
+  clip-path: polygon(31% 0%, 69% 0%, 100% 100%, 0% 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.5s ease;
+}
+.lamp-shade::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14%;
+  background: linear-gradient(180deg, rgba(255, 205, 145, 0), rgba(255, 205, 145, 0.4));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.lamp--on .lamp-shade::after { opacity: 1; }
+.lamp--on .lamp-shade {
+  box-shadow: inset 0 -12px 18px rgba(255, 205, 145, 0.55), 0 10px 30px rgba(255, 180, 90, 0.3);
+}
+.lamp-bulb {
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  width: 18%;
+  height: 6%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #4a4a44;
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+.lamp--on .lamp-bulb {
+  background: #ffeecb;
+  box-shadow: 0 0 20px 7px rgba(255, 214, 150, 0.7);
+}
+.lamp-cone {
+  position: absolute;
+  left: 50%;
+  top: 92%;
+  width: 300%;
+  height: 240%;
+  transform: translateX(-50%);
+  z-index: -1;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 210, 145, 0.55), rgba(255, 195, 125, 0.06) 62%, transparent);
+  filter: blur(9px);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.lamp--on .lamp-cone { opacity: 0.85; }
+.room-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  mix-blend-mode: screen;
+  background: radial-gradient(72% 64% at 46% 36%, rgba(255, 196, 120, 0.2), transparent 72%);
+}
+.room-glow--on { opacity: 1; }
+
+/* ---------- slim window on the left corner wall ---------- */
+.win {
+  left: 5%;
+  top: 11%;
+  width: 13%;
+  height: 44%;
+  transform: skewY(-31deg);
+  transform-origin: 50% 50%;
+}
+.win-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  padding: 2.6%;
+  background: linear-gradient(160deg, var(--wood-lt), var(--wood-dk));
+  border: 2px solid rgba(23, 32, 43, 0.75);
+  box-shadow: inset 0 0 0 1px rgba(20, 27, 36, 0.5), 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+.win-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #101a28;
+}
+.win-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 60%, var(--sky-3) 100%);
+  transition: background 2s linear;
+}
+.win-stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--star-opacity, 0);
+  transition: opacity 2s linear;
+  background-image: radial-gradient(1.4px 1.4px at 18% 22%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 48% 12%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 62% 30%, #fff, transparent),
+    radial-gradient(1.1px 1.1px at 78% 16%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 88% 34%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 28% 40%, #fff, transparent);
+}
+.win-hills {
+  position: absolute;
+  left: -12%;
+  bottom: 0;
+  width: 128%;
+  height: 42%;
+  background: #3b4a63;
+  border-radius: 50% 50% 0 0 / 62% 62% 0 0;
+  opacity: 0.85;
+}
+.win-hills--far {
+  left: 28%;
+  width: 96%;
+  height: 28%;
+  background: #2a3a50;
+  opacity: 0.95;
+}
+.win-veil {
+  position: absolute;
+  inset: 0;
+  background: #131e2c;
+  opacity: var(--veil, 0);
+  transition: opacity 1.6s linear;
+}
+
+/* overcast skies read cooler and flatter */
+.win-sky { transition: background 2s linear, filter 2s linear; }
+.win--clouds .win-sky { filter: saturate(0.82) brightness(0.94); }
+.win--rain .win-sky { filter: saturate(0.6) brightness(0.76); }
+.win--snow .win-sky { filter: saturate(0.7) brightness(0.9); }
+.win--fog .win-sky { filter: saturate(0.58) brightness(0.88); }
+
+/* slow cloud banks */
+.win-clouds {
+  position: absolute;
+  inset: -8% -22%;
+  opacity: 0;
+  transition: opacity 1.8s linear;
+}
+.win--clouds .win-clouds,
+.win--rain .win-clouds,
+.win--snow .win-clouds,
+.win--fog .win-clouds { opacity: 1; }
+.win-clouds--far {
+  background:
+    radial-gradient(44% 26% at 22% 24%, rgba(214, 222, 234, 0.38), transparent 72%),
+    radial-gradient(38% 22% at 58% 15%, rgba(202, 212, 228, 0.3), transparent 72%),
+    radial-gradient(32% 20% at 84% 27%, rgba(214, 222, 234, 0.26), transparent 72%);
+  animation: cloudDrift 78s linear infinite;
+}
+.win-clouds--near {
+  background:
+    radial-gradient(46% 28% at 16% 38%, rgba(228, 235, 244, 0.42), transparent 70%),
+    radial-gradient(50% 30% at 56% 46%, rgba(220, 229, 240, 0.38), transparent 72%),
+    radial-gradient(38% 24% at 92% 36%, rgba(228, 235, 244, 0.32), transparent 72%);
+  animation: cloudDrift 46s linear infinite reverse;
+}
+.win--rain .win-clouds--near {
+  background:
+    radial-gradient(46% 28% at 16% 38%, rgba(156, 170, 188, 0.5), transparent 70%),
+    radial-gradient(50% 30% at 56% 46%, rgba(142, 156, 176, 0.46), transparent 72%),
+    radial-gradient(38% 24% at 92% 36%, rgba(156, 170, 188, 0.42), transparent 72%);
+}
+@keyframes cloudDrift {
+  from { transform: translateX(-16%); }
+  to { transform: translateX(16%); }
+}
+
+/* rain: two depths of streaks plus droplets on the glass */
+.win-rain {
+  position: absolute;
+  inset: -45% -30%;
+  opacity: 0;
+  transition: opacity 1s linear;
+  background-image: repeating-linear-gradient(97deg, rgba(196, 222, 255, 0.4) 0 1px, transparent 1px 12px);
+  animation: rainFall 0.62s linear infinite;
+}
+.win-rain--near {
+  background-image: repeating-linear-gradient(97deg, rgba(228, 241, 255, 0.55) 0 1.5px, transparent 1.5px 19px);
+  animation-duration: 0.42s;
+}
+.win--rain .win-rain { opacity: 0.36; }
+.win--rain .win-rain--near { opacity: 0.58; }
+@keyframes rainFall {
+  from { transform: translate3d(0, -80px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.win-drops {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s linear;
+  background-image: radial-gradient(1.6px 2.6px at 22% 34%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.4px 2.2px at 46% 62%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.8px 2.8px at 68% 28%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.4px 2px at 84% 58%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.6px 2.4px at 34% 78%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 2.2px at 12% 54%, rgba(255, 255, 255, 0.4), transparent);
+  background-size: 120% 140%;
+  animation: dropSlide 11s ease-in-out infinite;
+}
+.win--rain .win-drops { opacity: 0.85; }
+@keyframes dropSlide {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+/* snow: coarse flakes behind, soft flakes in front */
+.win-snow {
+  position: absolute;
+  inset: -35% -25%;
+  opacity: 0;
+  transition: opacity 1.6s linear;
+  background-image: radial-gradient(1.8px 1.8px at 20% 30%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 55% 60%, #fff, transparent),
+    radial-gradient(2px 2px at 80% 25%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 35% 80%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 66% 88%, #fff, transparent);
+  background-size: 86px 116px;
+  animation: snowFall 9s linear infinite;
+}
+.win-snow--near {
+  background-image: radial-gradient(2.6px 2.6px at 40% 20%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(2.2px 2.2px at 74% 56%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2.8px 2.8px at 14% 72%, rgba(255, 255, 255, 0.9), transparent);
+  background-size: 132px 168px;
+  animation-duration: 6.5s;
+}
+.win--snow .win-snow { opacity: 0.72; }
+.win--snow .win-snow--near { opacity: 0.9; }
+@keyframes snowFall {
+  from { transform: translate3d(0, -90px, 0); }
+  to { transform: translate3d(16px, 0, 0); }
+}
+
+/* fog: a flat haze with drifting banks */
+.win-fog {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.8s linear;
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.66), rgba(226, 232, 240, 0.18) 54%, rgba(226, 232, 240, 0.44));
+}
+.win-fog--near {
+  background: radial-gradient(70% 34% at 20% 70%, rgba(240, 244, 250, 0.5), transparent 70%),
+    radial-gradient(60% 28% at 72% 52%, rgba(240, 244, 250, 0.42), transparent 70%);
+  animation: fogDrift 26s ease-in-out infinite alternate;
+}
+.win--fog .win-fog { opacity: 1; }
+.win--fog .win-fog--near { opacity: 0.85; }
+@keyframes fogDrift {
+  from { transform: translateX(-7%); }
+  to { transform: translateX(7%); }
+}
+
+/* the pane's own reflection, always there */
+.win-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(122deg, rgba(255, 255, 255, 0.1) 0 26%, transparent 44%, rgba(255, 255, 255, 0.05) 60%, transparent 76%);
+}
+.win-mullion {
+  position: absolute;
+  background: linear-gradient(180deg, #6a4e39, #3a2716);
+  border: 1px solid rgba(23, 32, 43, 0.55);
+}
+.win-mullion--v {
+  left: 49.1%;
+  top: 2.6%;
+  width: 2%;
+  height: 94.8%;
+}
+.win-mullion--h {
+  left: 2.6%;
+  top: 44%;
+  width: 94.8%;
+  height: 2%;
+}
+.win-curtain-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px;
+}
+/* flat grey curtains with soft folds, like the reference */
+.win-curtain {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9, 13, 18, 0.3), rgba(255, 255, 255, 0.07) 58%, rgba(9, 13, 18, 0.24)),
+    repeating-linear-gradient(90deg, #4d525a 0 7px, #6b7078 7px 13px, #3f444b 13px 20px);
+  box-shadow: inset -18px 0 26px rgba(12, 17, 23, 0.45), inset 0 8px 14px rgba(12, 17, 23, 0.3),
+    8px 0 18px rgba(0, 0, 0, 0.32);
+  border-right: 2px solid rgba(20, 26, 33, 0.6);
+  border-bottom: 2px solid rgba(20, 26, 33, 0.45);
+  cursor: ew-resize;
+  touch-action: none;
+  transition: transform 0.4s cubic-bezier(0.3, 0.85, 0.3, 1);
+  outline: none;
+}
+.win-curtain:focus-visible {
+  box-shadow: inset -16px 0 22px rgba(12, 17, 23, 0.45), 0 0 0 2px #ffc987;
+}
+.win-curtain--drag { transition: none; }
+.win-curtain-grip {
+  position: absolute;
+  right: 1px;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.26), rgba(255, 255, 255, 0.22));
+}
+.win-rod {
+  position: absolute;
+  left: -3%;
+  top: -4%;
+  width: 106%;
+  height: 4.5%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7b5942, #46301b);
+  border: 1.5px solid rgba(23, 32, 43, 0.6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.win-sill {
+  position: absolute;
+  left: -4%;
+  bottom: -3.5%;
+  width: 108%;
+  height: 4.5%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #7b5942, #4a3324);
+  border: 1.5px solid rgba(23, 32, 43, 0.6);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- stage responsive ---------- */
+@media (max-width: 760px) {
+  .room-topbar { padding: 12px 12px 6px; align-items: flex-start; }
+  .brand { flex-direction: column; gap: 0; }
+  .brand-script { font-size: 11px; }
+  .chips { gap: 5px; }
+  .chip { padding: 5px 8px; font-size: 9.5px; letter-spacing: 0.06em; }
+  .chip svg { width: 11px; height: 11px; }
+  .stage { width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; }
+  .stage-wall--left,
+  .stage-wall--main { transition: none; }
+  .stage-wall--left { width: 30%; clip-path: polygon(0 0, 100% 0, 100% 60%, 0 88%); }
+  .stage-wall--main { left: 30%; width: 70%; height: 60%; }
+  .wall-corner { left: 30%; height: 60%; }
+  .wall-band { left: 30%; top: 58.4%; width: 70%; }
+  .wall-band--left { left: 0; top: 88%; width: 35%; }
+  .stage-floor { left: 30%; top: 60%; width: 70%; height: 40%; }
+  .stage-floor--left {
+    left: 0;
+    width: 30%;
+    clip-path: polygon(0 88%, 100% 60%, 100% 100%, 0 100%);
+    background-size: 100% 40%;
+  }
+  .stage-floor-lines { clip-path: polygon(30% 60%, 100% 60%, 100% 100%, 0 100%, 0 88%); }
+  .stage-rug { left: 20%; top: 64%; width: 50%; height: 24%; }
+  .win { left: 4%; top: 9%; width: 19%; height: 40%; transform: none; }
+  .lamp { left: 64%; top: -2%; width: 24%; height: 18%; }
+  .room-glow { background: radial-gradient(72% 58% at 42% 32%, rgba(255, 196, 120, 0.2), transparent 72%); }
+}
